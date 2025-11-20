@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { PrimaryButton } from './Components/Shared';
+import { View, Text, StyleSheet } from 'react-native';
+import { Button } from 'react-native-paper';
 
 export const CounterScreen = () => {
   const [count, setCount] = useState(1);
@@ -9,11 +9,13 @@ export const CounterScreen = () => {
     <View style={styles.container}>
       <Text style={styles.counter}>{count}</Text>
       <View>
-        <PrimaryButton
-          title="+"
+        <Button
           onPress={() => setCount(count + 1)}
           onLongPress={() => setCount(0)}
-        />
+          mode="contained"
+        >
+          <Text>Incrementar</Text>
+        </Button>
       </View>
     </View>
   );

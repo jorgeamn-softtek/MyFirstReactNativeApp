@@ -1,12 +1,21 @@
-import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { HelloWorldScreen } from './src/presentation/screens/HelloWorldScreen';
-import { CounterScreen } from './src/presentation/screens/CounterScreen';
+import { CounterM3Screen } from './src/presentation/screens/CounterM3Screen';
+import { PaperProvider } from 'react-native-paper';
+import { StyleSheet } from 'react-native';
 
 export const App = () => {
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <CounterScreen></CounterScreen>
-    </SafeAreaView>
+    <PaperProvider>
+      <SafeAreaView style={styles.container}>
+        <CounterM3Screen />
+      </SafeAreaView>
+    </PaperProvider>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+});
