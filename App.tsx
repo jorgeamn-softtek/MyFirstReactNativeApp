@@ -3,9 +3,15 @@ import { CounterM3Screen } from './src/presentation/screens/CounterM3Screen';
 import { PaperProvider } from 'react-native-paper';
 import { StyleSheet } from 'react-native';
 
+import IonIcon from 'react-native-vector-icons/Ionicons';
+
 export const App = () => {
   return (
-    <PaperProvider>
+    <PaperProvider
+      settings={{
+        icon: props => <IonIcon {...props} />,
+      }}
+    >
       <SafeAreaView style={styles.container}>
         <CounterM3Screen />
       </SafeAreaView>
